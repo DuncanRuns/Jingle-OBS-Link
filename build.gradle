@@ -5,7 +5,10 @@ plugins {
 
 group = project.maven_group
 version = project.plugin_version
-archivesBaseName = project.archives_base_name
+
+base {
+    archivesName = project.archives_base_name
+}
 
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
@@ -29,7 +32,7 @@ configurations.configureEach {
 
 dependencies {
     // Choose Jingle version: https://jitpack.io/#DuncanRuns/Jingle/
-    implementation 'com.github.DuncanRuns:Jingle:7625c6b830'
+    implementation 'com.github.DuncanRuns:Jingle:1a7178d4eb'
 }
 
 

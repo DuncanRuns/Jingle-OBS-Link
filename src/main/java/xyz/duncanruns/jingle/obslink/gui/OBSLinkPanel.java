@@ -3,6 +3,8 @@ package xyz.duncanruns.jingle.obslink.gui;
 import com.intellij.uiDesigner.core.GridConstraints;
 import com.intellij.uiDesigner.core.GridLayoutManager;
 import com.intellij.uiDesigner.core.Spacer;
+import xyz.duncanruns.jingle.Jingle;
+import xyz.duncanruns.jingle.util.KeyboardUtil;
 
 import javax.swing.*;
 import java.awt.*;
@@ -21,6 +23,13 @@ public class OBSLinkPanel {
     public OBSLinkPanel() {
         showInstallationInstructionsButton.addActionListener(e -> {
             JOptionPane.showMessageDialog(this.mainPanel, INSTRUCTIONS, "Installation Instructions", JOptionPane.INFORMATION_MESSAGE);
+        });
+        copyScriptPathButton.addActionListener(e -> {
+            try {
+                KeyboardUtil.copyToClipboard(Jingle.FOLDER.resolve("jingle-obs-link.lua").toString());
+            } catch (Exception ex) {
+                throw new RuntimeException(ex);
+            }
         });
     }
 
